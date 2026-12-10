@@ -1,0 +1,22 @@
+min_version = "2026.10.3"
+
+[settings]
+lockfile_platforms = ["macos-arm64", "linux-x64"]
+minimum_release_age = "1d"
+
+[tool_config]
+locked = true
+
+[env]
+GOMODCACHE = "{{config_root}}/.cache/go-mod"
+GOCACHE = "{{config_root}}/.cache/go-build"
+GOLANGCI_LINT_CACHE = "{{config_root}}/.cache/golangci-lint"
+
+[tools]
+go = "1"
+golangci-lint = "2"
+lefthook = "2"
+actionlint = "1"
+betterleaks = "1"
+"github:suzuki-shunsuke/ghalint" = "1"
+"github:shuymn/pommitlint" = "2"

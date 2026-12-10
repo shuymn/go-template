@@ -1,50 +1,30 @@
 assert_lefthook_installed: true
 glob_matcher: doublestar
 no_tty: true
-skip_lfs: true
-
-output:
-  - summary
-  - failure
-  - execution
-  - execution_out
+output: [summary, failure, execution_out]
 
 pre-commit:
-  piped: true
-
+  parallel: true
   commands:
     fmt:
-      tags: [format]
       glob: "**/*.go"
-      run: task fmt:fix -- {staged_files}
+      run: mise exec -- golangci-lint fmt {staged_files}
       stage_fixed: true
+    actionlint:
+      glob: ".github/workflows/*.{yml,yaml}"
+      run: mise exec -- actionlint
+    ghalint:
+      glob: ".github/workflows/*.{yml,yaml}"
+      run: mise exec -- ghalint run
+    betterleaks:
+      run: mise exec -- betterleaks git --pre-commit --staged --redact --no-banner --verbose --validation=false
 
-    lint:
-      tags: [lint]
-      glob: "**/*.go"
-      run: task lint
-
-    tidy:
-      tags: [deps]
-      glob: "go.mod,go.sum"
-      run: task tidy
-
-    build:
-      tags: [build]
-      glob: "**/*.go"
-      run: task build:check
-
-    gitleaks:
-      tags: [security]
-      run: task secrets:staged
-
-  skip:
-    - merge: true
-    - rebase: true
+commit-msg:
+  commands:
+    pommitlint:
+      run: mise exec -- pommitlint lint --edit {1}
 
 pre-push:
-  piped: true
   commands:
-    checks:
-      tags: [build, test, deps]
-      run: task check:full
+    test:
+      run: mise exec -- scripts/test
