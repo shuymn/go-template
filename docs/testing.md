@@ -4,9 +4,9 @@ Use this file only when the task explicitly points to repository-specific test r
 
 ## Running Tests
 
-- Use `task test` for the full suite and `task check` for CI-equivalent verification.
-- Prefer `task` over raw `go test` so `GOMODCACHE`, `GOCACHE`, and `GOLANGCI_LINT_CACHE` stay inside `.cache/`.
-- Use `go test -run TestName ./path/to/pkg` only for focused runs. If you bypass `task`, preserve the same cache environment.
+- Use `mise exec -- scripts/test` for CI-equivalent verification: lint, build, the full suite, and module hygiene.
+- Run Go through `mise exec --` so `GOMODCACHE`, `GOCACHE`, and `GOLANGCI_LINT_CACHE` stay inside `.cache/`.
+- Use `mise exec -- go test -run TestName ./path/to/pkg` for focused runs.
 
 ## Suite Requirements
 

@@ -20,14 +20,13 @@ Use Lefthook for git hook management.
 Reasons:
 
 - **No runtime dependency**: Single binary, fits naturally in a Go project.
-- **YAML configuration**: Consistent with Task's config format.
-- **`piped` execution**: Hooks run sequentially, failing fast on first error.
+- **YAML configuration**: Declarative and reviewable in one file.
+- **`parallel` execution**: Fast pre-commit checks run concurrently.
 - **`stage_fixed: true`**: Auto-stages formatter fixes.
 - **`glob` filtering**: Hooks only run when relevant files change.
-- **Skips on merge/rebase**: Avoids blocking non-code operations.
 
 ## Consequences
 
-- `lefthook` must be available on PATH. `lefthook install` is enforced via `task check`.
+- `lefthook` is pinned in `mise.toml`; install the hooks with `mise exec -- lefthook install`. `assert_lefthook_installed` fails a hook run when they are missing.
 - Hook configuration lives in `lefthook.yml` at the repository root.
-- All hook commands delegate to Task.
+- Hook commands call mise-pinned tools through `mise exec --` ([ADR-005](005-mise-and-scripts-test.md)). pre-commit formats Go files and checks workflows and staged secrets; commit-msg checks Conventional Commits; pre-push runs `scripts/test`.
