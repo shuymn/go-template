@@ -17,7 +17,7 @@ Use mise for tool versions and a single `scripts/test` for checks, without a tas
 - `go.mod` has a `go` line and no `toolchain` line, so Go has one pin: `mise.lock`.
 - `scripts/test` runs `golangci-lint config verify` and `run` (which also reports formatting), `go build`, `go test -race -shuffle=on -count=10`, `go mod tidy -diff`, and `go mod verify`. The pre-push hook and the CI `Check` job run it through `mise exec --`.
 - Lefthook calls tools through `mise exec --`. The pre-commit hook formats, lints workflows, and scans staged changes; lint, build, and tests run on pre-push.
-- Renovate's mise manager is disabled; `mise lock --bump` advances the lockfile.
+- The shared Renovate preset disables Renovate's mise manager; `mise lock --bump` advances the lockfile.
 
 Reasons:
 

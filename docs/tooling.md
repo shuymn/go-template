@@ -24,4 +24,4 @@ Use this file only when the task explicitly points to repository-specific toolin
 ## Updating Tools
 
 - Run `mise lock --bump` to move every tool to its newest release within its major version, then `mise exec -- scripts/test`.
-- Renovate's mise manager is disabled; Renovate updates Actions digests and the `jdx/mise-action` `version` input only.
+- The shared Renovate preset disables the mise manager; Renovate updates Actions digests and the `jdx/mise-action` `version` input only.
