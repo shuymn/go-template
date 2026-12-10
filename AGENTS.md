@@ -3,16 +3,17 @@
 
 ## Build, Test, and Development Commands
 
-- Use Task (Taskfile.yml) as the default interface; run `task` to list all tasks, `task --summary <name>` for details
-- `task test` — runs with race detection, shuffle, and 10x count
-- `task check` — lint + build + test; run after any code change
+- Go and every development tool are pinned with mise: major versions in `mise.toml`, exact versions in `mise.lock`. Run tools through `mise exec --` so the pinned versions and the project-local caches under `.cache/` apply; see [ADR-004](docs/adr/004-local-tool-cache.md)
+- `mise exec -- scripts/test` — lint (including formatting), build, race tests, and module hygiene; run after any code change. Pre-push and CI run the same script
+- `mise exec -- golangci-lint fmt` — format Go files
+- `mise exec -- go test -run TestName ./path/to/pkg` to run a single test
 - Never edit `go.mod` or `go.sum` manually; use `go get`, `go mod tidy`, etc.
-- `go test -run TestName ./path/to/pkg` to run a single test
-- Prefer `task` to ensure project-local cache paths (`.cache/`) are used; see [ADR-004](docs/adr/004-local-tool-cache.md)
+- Add or update a tool in `mise.toml` by major version and run `mise lock`; never edit `mise.lock` by hand
+- Pin every GitHub Action by full commit SHA with a version comment
 
 ## Git Conventions
 
-- When asked to commit without a specific format, follow Conventional Commits: `<type>(<scope>): <imperative summary>`
+- Commit messages follow Conventional Commits: `<type>(<scope>): <imperative summary>`; the commit-msg hook (`pommitlint`) rejects other messages
 - Never use `--no-verify` when committing or pushing; fix the underlying hook failure instead
 
 ## Documentation Scope

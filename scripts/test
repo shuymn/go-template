@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+golangci-lint config verify
+golangci-lint run ./...
+go build -o /dev/null ./...
+go test -race -shuffle=on -count=10 ./...
+go mod tidy -diff
+go mod verify
